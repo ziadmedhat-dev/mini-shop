@@ -1,0 +1,13 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<a class="back" asp-action="Index">&larr; Back to products</a>
+
+<article class="details">
+    <span class="tag">@Model.Category</span>
+    <h1>@Model.Name</h1>
+    <p class="price big">@Model.Price.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</p>
+    <p class="description">@Model.Description</p>
+</article>
