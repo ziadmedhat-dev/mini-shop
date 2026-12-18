@@ -1,0 +1,11 @@
+# build output
+bin/
+obj/
+
+# user settings
+*.user
+
+# IDE
+.idea/
+.vs/
+.vscode/
