@@ -1,0 +1,44 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="page-head">
+    <h1>Products</h1>
+    <p class="muted">@Model.Products.Count product(s)</p>
+</div>
+
+<form method="get" class="search">
+    <input name="search" placeholder="Search products" value="@Model.Search" />
+    <button>Search</button>
+</form>
+
+<div class="chips">
+    <a class="chip @(string.IsNullOrWhiteSpace(Model.Category) ? "active" : "")"
+       asp-action="Index" asp-route-search="@Model.Search">All</a>
+
+    @foreach (var category in Model.Categories)
+    {
+        <a class="chip @(string.Equals(Model.Category, category, StringComparison.OrdinalIgnoreCase) ? "active" : "")"
+           asp-action="Index" asp-route-search="@Model.Search" asp-route-category="@category">@category</a>
+    }
+</div>
+
+@if (Model.Products.Count == 0)
+{
+    <p class="empty">No products found</p>
+}
+else
+{
+    <div class="grid">
+        @foreach (var product in Model.Products)
+        {
+            <a class="card" asp-action="Details" asp-route-id="@product.Id">
+                <span class="tag">@product.Category</span>
+                <span class="name">@product.Name</span>
+                <span class="desc">@product.Description</span>
+                <span class="price">@product.Price.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span>
+            </a>
+        }
+    </div>
+}
